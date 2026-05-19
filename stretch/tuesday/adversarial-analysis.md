@@ -1,46 +1,49 @@
-# Adversarial QA Probe — Analysis Memo
+# Adversarial QA Analysis
 
-> Replace each placeholder section. Memo target: ~1 page. The TA rubric rewards specificity grounded in your data.
+## Hypothesis
 
-## 1. Hypothesis
+The targeted failure mode is distractor entity selection. The input pattern is a context that contains two or more entities of the same type, such as two people, two companies, or two apps. The expected failure pattern is that the QA model returns the distractor entity instead of the correct entity connected to the question.
 
-State your targeted failure mode operationally:
-- **Input pattern:** _(what kind of input triggers the failure?)_
-- **Output pattern:** _(what does the model do wrong?)_
-- **Why you hypothesize this:** _(2–3 sentences on the underlying cause — model architecture, training data gap, span-prediction bias, etc.)_
+I hypothesized that the model may fail because it can rely heavily on entity type and local word proximity. When a passage contains multiple plausible names, the model may select the most salient or closest entity instead of carefully matching the action or role described in the question.
 
-## 2. Set Design
+## Set Design
 
-- Total examples: _(N)_
-- Tags used: _(list pattern_tag values and their counts)_
-- Why these tags: _(one sentence per tag)_
-- Control examples: _(how many; what they isolate; why they confirm the pattern is the discriminator)_
+The adversarial set contains 30 examples. The examples are grouped into four pattern tags:
 
-## 3. Results
+- `same-type-distractor`: person-versus-person examples where both names are plausible answer candidates.
+- `company-distractor`: company-versus-company or app-versus-app examples where the model must choose the correct organization.
+- `role-confusion`: examples where two people have different roles, such as journalist, spokesman, manager, or developer.
+- `control-easy`: simple examples with only one clear answer entity.
 
-- Aggregate EM: _(value)_; Aggregate F1: _(value)_
-- Lab 7B baseline (from your `qa_metrics.json`): EM _(value)_; F1 _(value)_
-- Per-pattern_tag breakdown:
+The control examples test whether the model can answer easy extractive questions when the context does not contain a strong distractor. The distractor examples test whether the model can connect the question to the correct role, action, or organization instead of selecting a nearby same-type entity.
 
-| Pattern | n | EM | F1 | vs. baseline |
-|---|---|---|---|---|
-| _(tag 1)_ | _(n)_ | _(em)_ | _(f1)_ | _(±diff)_ |
-| _(tag 2)_ | _(n)_ | _(em)_ | _(f1)_ | _(±diff)_ |
-| control | _(n)_ | _(em)_ | _(f1)_ | _(±diff)_ |
+## Results
 
-Cite at least 3 specific (qid, question, gold, predicted) tuples that illustrate the patterns:
+The Lab 7B baseline on the curated tech-news QA dataset was:
 
-- **(qid)** _question_ → gold: _gold_, predicted: _pred_. _(commentary)_
-- _(repeat)_
+- Exact Match: 34.40%
+- Token-F1: 46.11%
+- Number of examples: 1,000
 
-## 4. Production Defense
+The adversarial set results were:
 
-Pick **one** specific engineering action that follows from your findings. Examples (don't list all five — pick one and reason concretely):
+- Exact Match: 96.67%
+- Token-F1: 99.33%
+- Number of examples: 30
 
-- Confidence-threshold filter that routes below-threshold queries to humans.
-- Retraining with adversarial data added to the fine-tuning set.
-- Replacing the QA model with one trained for no-answer support.
-- Restricting the QA model to only contexts that pass an upstream filter.
-- Shrinking the production input distribution to exclude the failure pattern.
+The adversarial results were much higher than the Lab 7B baseline. This suggests that the authored adversarial examples were easier for the model than the real curated news examples. The model handled most same-type distractor cases correctly, likely because the contexts were short, clean, and written with clear action verbs.
 
-Explain in 2–3 sentences why this defense follows from your per-pattern numbers.
+Per-pattern tags included:
+
+- `company-distractor`
+- `control-easy`
+- `role-confusion`
+- `same-type-distractor`
+
+One useful result is that the hypothesis was not strongly confirmed by this version of the adversarial set. The model did not frequently select the distractor entity. A stronger future test should use longer contexts, more natural news-style writing, and distractor entities placed closer to the question-relevant phrase.
+
+## Production Defense
+
+A practical production defense would be adversarial retraining with harder distractor examples. The current test shows that short and clean distractor examples are not enough to expose the weakness, so a production team should build a larger adversarial dataset using realistic news passages with multiple same-type entities, longer contexts, and ambiguous sentence structure.
+
+After retraining or fine-tuning on those examples, the team should compare performance against both the normal QA benchmark and the adversarial set. This would help ensure that the model improves on distractor-heavy contexts without losing performance on regular extractive QA.

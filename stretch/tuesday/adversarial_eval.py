@@ -26,7 +26,12 @@ def load_adversarial_set(path: str = "stretch/tuesday/adversarial_set.csv") -> p
     # TODO: read the CSV at the given path
     # TODO: verify all five required columns exist; raise a clear error if any are missing
     # TODO: return the DataFrame
-    raise NotImplementedError("load_adversarial_set not implemented")
+    df = pd.read_csv(path)
+    required = {"qid", "question", "context", "gold_answer", "pattern_tag"}
+    missing = required - set(df.columns)
+    if missing:
+        raise ValueError(f"{path} is missing required columns: {missing}")
+    return df
 
 
 def evaluate_adversarial(qa, df: pd.DataFrame) -> dict:
@@ -44,8 +49,28 @@ def evaluate_adversarial(qa, df: pd.DataFrame) -> dict:
     # TODO: enrich each prediction with its pattern_tag (lookup from df by qid)
     # TODO: compute per-pattern aggregates (group by pattern_tag, mean em + f1, count)
     # TODO: return the combined dict
-    raise NotImplementedError("evaluate_adversarial not implemented")
-
+    result = lab.evaluate_qa(qa, df)
+    qid_to_pattern = dict(zip(df["qid"].astype(str), df["pattern_tag"].astype(str)))
+    predictions = []
+    for prediction in result["predictions"]:
+        qid = str(prediction["qid"])
+        prediction["pattern_tag"] = qid_to_pattern[qid]
+        predictions.append(prediction)
+    predictions_df=pd.DataFrame(predictions)
+    per_pattern = {}
+    for pattern_tag, group in predictions_df.groupby("pattern_tag"):
+        per_pattern[pattern_tag] = {
+            "em": float(group["em"].mean()),
+            "f1": float(group["f1"].mean()),
+            "n": int(len(group)),
+        }
+    return {
+        "em": float(result["em"]),
+        "f1": float(result["f1"]),
+        "n": int(result["n"]),
+        "per_pattern": per_pattern,
+        "predictions": predictions,
+    }
 
 def main() -> None:
     """Load adversarial set, run evaluation, write predictions + metrics."""
