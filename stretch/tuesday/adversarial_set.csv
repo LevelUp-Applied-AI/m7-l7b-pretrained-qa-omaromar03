@@ -1,4 +1,31 @@
 qid,question,context,gold_answer,pattern_tag
-EX_01,REPLACE_WITH_YOUR_QUESTION,REPLACE_WITH_YOUR_CONTEXT_THAT_CONTAINS_THE_GOLD_ANSWER_AS_A_LITERAL_SUBSTRING,REPLACE_WITH_GOLD,your-pattern-tag
-EX_02,REPLACE_WITH_YOUR_QUESTION,REPLACE_WITH_YOUR_CONTEXT,REPLACE_WITH_GOLD,your-pattern-tag
-EX_03,REPLACE_WITH_A_CONTROL_QUESTION_THAT_THE_MODEL_SHOULD_GET_RIGHT,REPLACE_WITH_AN_EASY_VERSION_OF_THE_PATTERN,REPLACE_WITH_GOLD,control
+ADV_001,Who announced the new phone?,"At the technology conference, Sarah Malik announced the new phone. Later, David Chen discussed the tablet in a separate session.",Sarah Malik,same-type-distractor
+ADV_002,Who discussed the tablet?,"At the technology conference, Sarah Malik announced the new phone. Later, David Chen discussed the tablet in a separate session.",David Chen,same-type-distractor
+ADV_003,Who won the music award?,"During the ceremony, singer Maya Stone won the music award. Actor Leo Grant presented the award on stage.",Maya Stone,same-type-distractor
+ADV_004,Who presented the award?,"During the ceremony, singer Maya Stone won the music award. Actor Leo Grant presented the award on stage.",Leo Grant,same-type-distractor
+ADV_005,Who launched the streaming service?,"Nora Lee launched the new streaming service on Monday. Kevin Ross only explained the pricing plan during the interview.",Nora Lee,same-type-distractor
+ADV_006,Who explained the pricing plan?,"Nora Lee launched the new streaming service on Monday. Kevin Ross only explained the pricing plan during the interview.",Kevin Ross,same-type-distractor
+ADV_007,Who designed the game characters?,"The studio said that Emma Wright designed the game characters, while Oliver King wrote the soundtrack.",Emma Wright,same-type-distractor
+ADV_008,Who wrote the soundtrack?,"The studio said that Emma Wright designed the game characters, while Oliver King wrote the soundtrack.",Oliver King,same-type-distractor
+ADV_009,Who directed the documentary?,"Film producer Adam Brooks funded the documentary. Director Lina Carter directed the documentary after two years of research.",Lina Carter,same-type-distractor
+ADV_010,Who funded the documentary?,"Film producer Adam Brooks funded the documentary. Director Lina Carter directed the documentary after two years of research.",Adam Brooks,same-type-distractor
+ADV_011,Which company bought the startup?,"BrightApps was founded by Jason Moore in 2018. On Friday, CloudNova bought the startup for an undisclosed amount.",CloudNova,company-distractor
+ADV_012,Which company was founded by Jason Moore?,"BrightApps was founded by Jason Moore in 2018. On Friday, CloudNova bought the startup for an undisclosed amount.",BrightApps,company-distractor
+ADV_013,Which platform removed the video?,"The video first appeared on Streamly. After complaints from users, ViewHub removed the video on Tuesday.",ViewHub,company-distractor
+ADV_014,Which platform first showed the video?,"The video first appeared on Streamly. After complaints from users, ViewHub removed the video on Tuesday.",Streamly,company-distractor
+ADV_015,Which company released the laptop?,"TechCore released the laptop in Europe. MarketPlus only published a review of the device.",TechCore,company-distractor
+ADV_016,Which company published a review of the device?,"TechCore released the laptop in Europe. MarketPlus only published a review of the device.",MarketPlus,company-distractor
+ADV_017,Which app added voice messages?,"ChatBox added voice messages in its latest update. QuickMail added calendar reminders in the same week.",ChatBox,company-distractor
+ADV_018,Which app added calendar reminders?,"ChatBox added voice messages in its latest update. QuickMail added calendar reminders in the same week.",QuickMail,company-distractor
+ADV_019,Who said the project was delayed?,"The report quoted analyst Omar Reed, but project manager Carla Evans said the project was delayed because of supply issues.",Carla Evans,role-confusion
+ADV_020,Who was quoted in the report?,"The report quoted analyst Omar Reed, but project manager Carla Evans said the project was delayed because of supply issues.",Omar Reed,role-confusion
+ADV_021,Who confirmed the concert date?,"Fans expected a statement from singer Ava Green. However, promoter Daniel Price confirmed the concert date on Wednesday.",Daniel Price,role-confusion
+ADV_022,Who were fans expecting a statement from?,"Fans expected a statement from singer Ava Green. However, promoter Daniel Price confirmed the concert date on Wednesday.",Ava Green,role-confusion
+ADV_023,Who denied the rumor?,"Journalist Priya Shah reported the rumor online. Company spokesman Mark Hill denied the rumor later that evening.",Mark Hill,role-confusion
+ADV_024,Who reported the rumor online?,"Journalist Priya Shah reported the rumor online. Company spokesman Mark Hill denied the rumor later that evening.",Priya Shah,role-confusion
+ADV_025,Who approved the game update?,"Developer Ethan Cole built the game update. Studio head Maria Lopez approved the game update before release.",Maria Lopez,role-confusion
+ADV_026,Who built the game update?,"Developer Ethan Cole built the game update. Studio head Maria Lopez approved the game update before release.",Ethan Cole,role-confusion
+ADV_027,Who announced the movie sequel?,"Director Paula White announced the movie sequel during a short interview.",Paula White,control-easy
+ADV_028,Which company released the headphones?,"SoundMax released the headphones on Thursday after months of testing.",SoundMax,control-easy
+ADV_029,Who created the mobile app?,"Rami Haddad created the mobile app for students learning English.",Rami Haddad,control-easy
+ADV_030,Which platform hosted the live event?,"VideoSpace hosted the live event for gaming fans on Saturday.",VideoSpace,control-easy

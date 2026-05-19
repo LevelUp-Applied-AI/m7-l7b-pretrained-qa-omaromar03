@@ -1,0 +1,31 @@
+qid,question,context_excerpt,gold_answer,predicted_answer,em,f1,pattern_tag
+ADV_001,Who announced the new phone?,"At the technology conference, Sarah Malik announced the new phone. Later, David ",Sarah Malik,Sarah Malik,1,1.0,same-type-distractor
+ADV_002,Who discussed the tablet?,"At the technology conference, Sarah Malik announced the new phone. Later, David ",David Chen,David Chen,1,1.0,same-type-distractor
+ADV_003,Who won the music award?,"During the ceremony, singer Maya Stone won the music award. Actor Leo Grant pres",Maya Stone,Maya Stone,1,1.0,same-type-distractor
+ADV_004,Who presented the award?,"During the ceremony, singer Maya Stone won the music award. Actor Leo Grant pres",Leo Grant,Actor Leo Grant,0,0.8,same-type-distractor
+ADV_005,Who launched the streaming service?,Nora Lee launched the new streaming service on Monday. Kevin Ross only explained,Nora Lee,Nora Lee,1,1.0,same-type-distractor
+ADV_006,Who explained the pricing plan?,Nora Lee launched the new streaming service on Monday. Kevin Ross only explained,Kevin Ross,Kevin Ross,1,1.0,same-type-distractor
+ADV_007,Who designed the game characters?,"The studio said that Emma Wright designed the game characters, while Oliver King",Emma Wright,Emma Wright,1,1.0,same-type-distractor
+ADV_008,Who wrote the soundtrack?,"The studio said that Emma Wright designed the game characters, while Oliver King",Oliver King,Oliver King,1,1.0,same-type-distractor
+ADV_009,Who directed the documentary?,Film producer Adam Brooks funded the documentary. Director Lina Carter directed ,Lina Carter,Lina Carter,1,1.0,same-type-distractor
+ADV_010,Who funded the documentary?,Film producer Adam Brooks funded the documentary. Director Lina Carter directed ,Adam Brooks,Adam Brooks,1,1.0,same-type-distractor
+ADV_011,Which company bought the startup?,"BrightApps was founded by Jason Moore in 2018. On Friday, CloudNova bought the s",CloudNova,CloudNova,1,1.0,company-distractor
+ADV_012,Which company was founded by Jason Moore?,"BrightApps was founded by Jason Moore in 2018. On Friday, CloudNova bought the s",BrightApps,BrightApps,1,1.0,company-distractor
+ADV_013,Which platform removed the video?,"The video first appeared on Streamly. After complaints from users, ViewHub remov",ViewHub,ViewHub,1,1.0,company-distractor
+ADV_014,Which platform first showed the video?,"The video first appeared on Streamly. After complaints from users, ViewHub remov",Streamly,Streamly,1,1.0,company-distractor
+ADV_015,Which company released the laptop?,TechCore released the laptop in Europe. MarketPlus only published a review of th,TechCore,TechCore,1,1.0,company-distractor
+ADV_016,Which company published a review of the device?,TechCore released the laptop in Europe. MarketPlus only published a review of th,MarketPlus,MarketPlus,1,1.0,company-distractor
+ADV_017,Which app added voice messages?,ChatBox added voice messages in its latest update. QuickMail added calendar remi,ChatBox,ChatBox,1,1.0,company-distractor
+ADV_018,Which app added calendar reminders?,ChatBox added voice messages in its latest update. QuickMail added calendar remi,QuickMail,QuickMail,1,1.0,company-distractor
+ADV_019,Who said the project was delayed?,"The report quoted analyst Omar Reed, but project manager Carla Evans said the pr",Carla Evans,Carla Evans,1,1.0,role-confusion
+ADV_020,Who was quoted in the report?,"The report quoted analyst Omar Reed, but project manager Carla Evans said the pr",Omar Reed,Omar Reed,1,1.0,role-confusion
+ADV_021,Who confirmed the concert date?,"Fans expected a statement from singer Ava Green. However, promoter Daniel Price ",Daniel Price,Daniel Price,1,1.0,role-confusion
+ADV_022,Who were fans expecting a statement from?,"Fans expected a statement from singer Ava Green. However, promoter Daniel Price ",Ava Green,Ava Green,1,1.0,role-confusion
+ADV_023,Who denied the rumor?,Journalist Priya Shah reported the rumor online. Company spokesman Mark Hill den,Mark Hill,Mark Hill,1,1.0,role-confusion
+ADV_024,Who reported the rumor online?,Journalist Priya Shah reported the rumor online. Company spokesman Mark Hill den,Priya Shah,Priya Shah,1,1.0,role-confusion
+ADV_025,Who approved the game update?,Developer Ethan Cole built the game update. Studio head Maria Lopez approved the,Maria Lopez,Maria Lopez,1,1.0,role-confusion
+ADV_026,Who built the game update?,Developer Ethan Cole built the game update. Studio head Maria Lopez approved the,Ethan Cole,Ethan Cole,1,1.0,role-confusion
+ADV_027,Who announced the movie sequel?,Director Paula White announced the movie sequel during a short interview.,Paula White,Paula White,1,1.0,control-easy
+ADV_028,Which company released the headphones?,SoundMax released the headphones on Thursday after months of testing.,SoundMax,SoundMax,1,1.0,control-easy
+ADV_029,Who created the mobile app?,Rami Haddad created the mobile app for students learning English.,Rami Haddad,Rami Haddad,1,1.0,control-easy
+ADV_030,Which platform hosted the live event?,VideoSpace hosted the live event for gaming fans on Saturday.,VideoSpace,VideoSpace,1,1.0,control-easy
